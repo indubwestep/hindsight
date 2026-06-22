@@ -1,0 +1,36 @@
+services:
+  hindsight-staging:
+    image: hindsight:nik-v0.8.3-e1014cc
+    container_name: hindsight-staging
+    restart: unless-stopped
+    env_file:
+      - /mnt/applications/appdata/hindsight-staging/secrets/hindsight.env
+    ports:
+      - "10.0.0.203:18888:8888"
+      - "10.0.0.203:19999:9999"
+    volumes:
+      - /mnt/applications/appdata/hindsight-staging/data:/home/hindsight/.pg0:rw
+    networks:
+      - hindsight-staging-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8888/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+    mem_limit: 8g
+    cpus: 4
+    pids_limit: 1024
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  hindsight-staging-net:
+    external: true

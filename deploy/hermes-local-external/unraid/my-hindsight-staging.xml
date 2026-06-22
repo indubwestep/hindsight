@@ -10,8 +10,8 @@
   <Project>https://github.com/vectorize-io/hindsight</Project>
   <Overview>Isolated self-hosted Hindsight v0.8.3 evaluation for Hermes local_external memory. Not connected to the production Hermes profile.</Overview>
   <Category>Tools:</Category>
-  <WebUI>http://[IP]:[PORT:9999]/</WebUI>
-  <ExtraParams>--memory=8g --cpus=4 --pids-limit=1024 --security-opt no-new-privileges --cap-drop ALL</ExtraParams>
+  <WebUI>http://10.0.0.203:19999/</WebUI>
+  <ExtraParams>--restart=no --env-file=/mnt/applications/appdata/hindsight-staging/secrets/hindsight.env -p 10.0.0.203:18888:8888 -p 10.0.0.203:19999:9999 --memory=8g --cpus=4 --pids-limit=1024 --security-opt no-new-privileges --cap-drop ALL</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled></DateInstalled>
@@ -19,13 +19,4 @@
   <DonateLink/>
   <Requires>Private Docker network hindsight-staging-net. Keep API and UI on the trusted LAN only.</Requires>
   <Config Name="Data" Target="/home/hindsight/.pg0" Default="/mnt/applications/appdata/hindsight-staging/data" Mode="rw" Description="Persistent embedded database" Type="Path" Display="always" Required="true" Mask="false">/mnt/applications/appdata/hindsight-staging/data</Config>
-  <Config Name="API" Target="8888" Default="18888" Mode="tcp" Description="Trusted-LAN Hindsight API" Type="Port" Display="always" Required="true" Mask="false">18888</Config>
-  <Config Name="WebUI" Target="9999" Default="19999" Mode="tcp" Description="Trusted-LAN Hindsight control plane" Type="Port" Display="always" Required="true" Mask="false">19999</Config>
-  <Config Name="LLM Provider" Target="HINDSIGHT_API_LLM_PROVIDER" Default="openrouter" Mode="" Description="Native OpenRouter provider" Type="Variable" Display="advanced" Required="true" Mask="false">openrouter</Config>
-  <Config Name="LLM API Key" Target="HINDSIGHT_API_LLM_API_KEY" Default="" Mode="" Description="Populate only in the local Unraid template" Type="Variable" Display="advanced" Required="true" Mask="true"></Config>
-  <Config Name="LLM Model" Target="HINDSIGHT_API_LLM_MODEL" Default="qwen/qwen3.5-9b" Mode="" Description="Cost-efficient structured-output model" Type="Variable" Display="advanced" Required="true" Mask="false">qwen/qwen3.5-9b</Config>
-  <Config Name="LLM Base URL" Target="HINDSIGHT_API_LLM_BASE_URL" Default="https://openrouter.ai/api/v1" Mode="" Description="OpenRouter API" Type="Variable" Display="advanced" Required="true" Mask="false">https://openrouter.ai/api/v1</Config>
-  <Config Name="Embedding Provider" Target="HINDSIGHT_API_EMBEDDINGS_PROVIDER" Default="local" Mode="" Description="Keep embedding text local" Type="Variable" Display="advanced" Required="true" Mask="false">local</Config>
-  <Config Name="Reranker Provider" Target="HINDSIGHT_API_RERANKER_PROVIDER" Default="local" Mode="" Description="Keep reranking local" Type="Variable" Display="advanced" Required="true" Mask="false">local</Config>
-  <Config Name="OTEL Tracing" Target="HINDSIGHT_API_OTEL_TRACES_ENABLED" Default="false" Mode="" Description="Disable external trace export" Type="Variable" Display="advanced" Required="true" Mask="false">false</Config>
 </Container>

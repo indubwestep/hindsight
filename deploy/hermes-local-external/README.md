@@ -23,6 +23,10 @@ This deployment is intentionally isolated from the production Hermes profile and
 
 The real environment file is created on Tower by copying the existing approved OpenRouter credential internally. Its value must never be printed, copied into Git, or placed in reports.
 
+The Unraid template consumes that root-only file through `--env-file` and binds
+both ports explicitly to `10.0.0.203`; it does not store the key or publish the
+ports on every host interface.
+
 The Python runtime is installed from `requirements-standalone.lock`, exported
 from the upstream v0.8.3 workspace lock with hashes. Regenerate it only as an
 intentional dependency update and re-run the dependency audit before building.

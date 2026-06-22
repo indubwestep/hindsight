@@ -6,7 +6,7 @@ This deployment is intentionally isolated from the production Hermes profile and
 
 - Upstream release: `v0.8.3`
 - Upstream commit: `e1014cc790da502effacdb4bc914f8eea670606e`
-- Local image: `hindsight:nik-v0.8.3-hle1`, deployed by immutable image ID
+- Local image: `hindsight:nik-v0.8.3-hle2`, deployed by immutable image ID
 - Fork branch: `hermes-local-external`
 
 ## Runtime contract
@@ -19,6 +19,7 @@ This deployment is intentionally isolated from the production Hermes profile and
 - Limits: 4 CPUs, 8 GiB memory, 1024 PIDs
 - Hardening: all Linux capabilities dropped and `no-new-privileges` enabled
 - Logs: local JSON logs, 10 MiB per file, three files retained
+- Autostart: disabled while this remains an isolated evaluation deployment
 
 The real environment file is created on Tower by copying the existing approved OpenRouter credential internally. Its value must never be printed, copied into Git, or placed in reports.
 

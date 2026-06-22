@@ -1,8 +1,8 @@
 services:
   hindsight-staging:
-    image: hindsight:nik-v0.8.3-hle1
+    image: hindsight:nik-v0.8.3-hle2
     container_name: hindsight-staging
-    restart: unless-stopped
+    restart: "no"
     env_file:
       - /mnt/applications/appdata/hindsight-staging/secrets/hindsight.env
     ports:

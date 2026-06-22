@@ -164,7 +164,7 @@ COPY --from=api-builder /app/api /app/api
 
 # Copy startup script
 COPY docker/standalone/start-all.sh /app/start-all.sh
-RUN chmod +x /app/start-all.sh
+RUN sed -i 's/\r$//' /app/start-all.sh && chmod +x /app/start-all.sh
 
 RUN chown -R hindsight:hindsight /app
 
@@ -270,7 +270,7 @@ WORKDIR /app
 
 # Copy startup script
 COPY docker/standalone/start-all.sh /app/start-all.sh
-RUN chmod +x /app/start-all.sh
+RUN sed -i 's/\r$//' /app/start-all.sh && chmod +x /app/start-all.sh
 
 # Install curl for health checks
 RUN apk add --no-cache curl bash
@@ -292,7 +292,7 @@ FROM python:3.11-slim AS standalone
 ARG HINDSIGHT_GIT_SHA
 
 LABEL org.opencontainers.image.source="https://github.com/indubwestep/hindsight" \
-      org.opencontainers.image.version="0.8.3-hermes-local-external.1" \
+      org.opencontainers.image.version="0.8.3-hermes-local-external.2" \
       org.opencontainers.image.revision="$HINDSIGHT_GIT_SHA"
 
 WORKDIR /app
@@ -330,7 +330,7 @@ WORKDIR /app
 
 # Copy startup script
 COPY docker/standalone/start-all.sh /app/start-all.sh
-RUN chmod +x /app/start-all.sh
+RUN sed -i 's/\r$//' /app/start-all.sh && chmod +x /app/start-all.sh
 
 RUN chown -R hindsight:hindsight /app
 

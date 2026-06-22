@@ -27,7 +27,11 @@ The Python runtime is installed from `requirements-standalone.lock`, exported
 from the upstream v0.8.3 workspace lock with hashes. Regenerate it only as an
 intentional dependency update and re-run the dependency audit before building.
 
-The staging model is `qwen/qwen3.5-9b` through the native Hindsight `openrouter` provider. Local embedding and reranking models avoid sending memory text to additional embedding or reranking services. OpenTelemetry export is disabled.
+The staging model is `qwen/qwen3.5-9b` through the native Hindsight `openrouter`
+provider, with reasoning disabled so Hindsight's short startup probe and
+structured memory calls return content within their token budgets. Local
+embedding and reranking models avoid sending memory text to additional
+embedding or reranking services. OpenTelemetry export is disabled.
 
 ## Startup and health
 

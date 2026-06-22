@@ -6,7 +6,7 @@ This deployment is intentionally isolated from the production Hermes profile and
 
 - Upstream release: `v0.8.3`
 - Upstream commit: `e1014cc790da502effacdb4bc914f8eea670606e`
-- Local image: `hindsight:nik-v0.8.3-e1014cc`
+- Local image: `hindsight:nik-v0.8.3-hle1`, deployed by immutable image ID
 - Fork branch: `hermes-local-external`
 
 ## Runtime contract
@@ -21,6 +21,10 @@ This deployment is intentionally isolated from the production Hermes profile and
 - Logs: local JSON logs, 10 MiB per file, three files retained
 
 The real environment file is created on Tower by copying the existing approved OpenRouter credential internally. Its value must never be printed, copied into Git, or placed in reports.
+
+The Python runtime is installed from `requirements-standalone.lock`, exported
+from the upstream v0.8.3 workspace lock with hashes. Regenerate it only as an
+intentional dependency update and re-run the dependency audit before building.
 
 The staging model is `qwen/qwen3.5-9b` through the native Hindsight `openrouter` provider. Local embedding and reranking models avoid sending memory text to additional embedding or reranking services. OpenTelemetry export is disabled.
 

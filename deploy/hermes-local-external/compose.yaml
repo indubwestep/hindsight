@@ -1,6 +1,6 @@
 services:
   hindsight-staging:
-    image: hindsight:nik-v0.8.3-e1014cc
+    image: hindsight:nik-v0.8.3-hle1
     container_name: hindsight-staging
     restart: unless-stopped
     env_file:

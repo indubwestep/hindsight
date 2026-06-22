@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>hindsight-staging</Name>
-  <Repository>hindsight:nik-v0.8.3-e1014cc</Repository>
+  <Repository>hindsight:nik-v0.8.3-hle1</Repository>
   <Registry>https://github.com/indubwestep/hindsight</Registry>
   <Network>hindsight-staging-net</Network>
   <Shell>bash</Shell>

@@ -21,6 +21,7 @@ ARG INCLUDE_API=true
 ARG INCLUDE_CP=true
 ARG PRELOAD_ML_MODELS=true
 ARG INCLUDE_LOCAL_MODELS=true
+ARG HINDSIGHT_GIT_SHA=unknown
 
 # =============================================================================
 # Stage: API Builder
@@ -39,30 +40,30 @@ RUN apt-get update && apt-get install -y \
     g++ \
     curl \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir uv
+    && pip install --no-cache-dir uv==0.11.18
 
 # Copy dependency files and README (required by pyproject.toml)
 COPY hindsight-api-slim/pyproject.toml ./api/
 COPY hindsight-api-slim/README.md ./api/
+COPY hindsight-api-slim/requirements-standalone.lock ./api/
 
 WORKDIR /app/api
 
-# Sync dependencies using appropriate extras based on INCLUDE_LOCAL_MODELS
-# local-ml: torch, sentence-transformers, transformers, einops, flashrank, mlx (optional)
-# embedded-db: pg0-embedded (always included for embedded PostgreSQL support)
-# ONNX Runtime embeddings are intentionally not bundled into the official
-# standalone image; install the local-onnx extra in custom images when needed.
-RUN if [ "$INCLUDE_LOCAL_MODELS" = "true" ]; then \
-        uv sync --extra local-ml --extra embedded-db; \
-    else \
-        uv sync --extra embedded-db; \
-    fi
+# Install the exact, hash-verified dependency set exported from the v0.8.3
+# workspace lock. This custom image always includes the local ML and embedded
+# database extras used by the isolated Hermes evaluation profile.
+RUN test "$INCLUDE_LOCAL_MODELS" = "true" \
+    && uv venv --python 3.11 \
+    && uv pip sync --require-hashes --strict \
+        --index https://download.pytorch.org/whl/cpu \
+        --index-strategy unsafe-best-match \
+        requirements-standalone.lock
 
 # Copy source code (alembic migrations are inside hindsight_api/)
 COPY hindsight-api-slim/hindsight_api ./hindsight_api
 
 # Install the local package (uv sync only installed dependencies, not the package itself)
-RUN uv pip install -e .
+RUN uv pip install --no-deps -e .
 
 # =============================================================================
 # Stage: SDK Builder (needed for Control Plane)
@@ -154,7 +155,7 @@ RUN apt-get update && apt-get install -y \
     libossp-uuid16 \
     && (apt-get install -y libicu72 2>/dev/null || apt-get install -y libicu74 2>/dev/null || apt-get install -y libicu76 2>/dev/null || true) \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir uv
+    && pip install --no-cache-dir uv==0.11.18
 
 RUN useradd -m -s /bin/bash hindsight
 
@@ -288,6 +289,12 @@ CMD ["/app/start-all.sh"]
 # =============================================================================
 FROM python:3.11-slim AS standalone
 
+ARG HINDSIGHT_GIT_SHA
+
+LABEL org.opencontainers.image.source="https://github.com/indubwestep/hindsight" \
+      org.opencontainers.image.version="0.8.3-hermes-local-external.1" \
+      org.opencontainers.image.revision="$HINDSIGHT_GIT_SHA"
+
 WORKDIR /app
 
 # Install Node.js, curl, uv, and system dependencies
@@ -303,7 +310,7 @@ RUN apt-get update && apt-get install -y \
     && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir uv
+    && pip install --no-cache-dir uv==0.11.18
 
 RUN useradd -m -s /bin/bash hindsight
 

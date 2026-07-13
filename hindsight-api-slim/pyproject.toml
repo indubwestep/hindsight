@@ -80,7 +80,7 @@ dependencies = [
 local-ml = [
     # Local ML models for embeddings/reranking
     "sentence-transformers>=3.3.0",
-    "transformers>=4.53.0", # Security fixes for ReDoS vulnerabilities
+    "transformers>=5.5.0", # Security fixes for ReDoS vulnerabilities
     # transformers (incl. latest 5.x) hard-requires tokenizers<=0.23.0 via a
     # runtime check; without this cap an in-place upgrade can pull tokenizers
     # 0.23.1 and break local embeddings/reranker startup. See issue #2055.
@@ -103,7 +103,7 @@ local-llm = [
 local-onnx = [
     # In-process ONNX Runtime embeddings without an Ollama/TEI sidecar
     "onnxruntime>=1.17.0",
-    "transformers>=4.53.0",
+    "transformers>=5.5.0",
     "tokenizers>=0.22.0,<=0.23.0", # See issue #2055 (transformers caps tokenizers<=0.23.0)
     "huggingface-hub>=0.20.0",
     "numpy>=1.26.0",
